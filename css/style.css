@@ -18,31 +18,24 @@ section {
 }
 
 .sec2 {
-  background-color: rgb(96, 30, 150);
+  background-color: rgb(255, 0, 85);
 }
 
 .sec3 {
   background-color: #056964;
 }
-
 .sec4 {
   background-color: #ffa600;
-}
-
-.sec2 {
-  background-color: rgb(255, 0, 85);
 }
 
 h1 {
   font-size: 90px;
   color: #fff;
 }
-
 h2 {
   font-size: 75px;
   color: #fff;
 }
-
 p {
   font-size: 35px;
   color: #0ef;
@@ -52,11 +45,9 @@ p {
 .sec2 p {
   color: #0f0;
 }
-
 .sec3 p {
   color: #ff0;
 }
-
 .sec4 p {
   color: #056964;
 }
@@ -66,7 +57,6 @@ p {
   flex-wrap: wrap;
   gap: 40px;
 }
-
 .sec5 .images img {
   max-width: 350px;
 }
@@ -76,7 +66,6 @@ section .animate {
   filter: blur(5px);
   transition: 0.5s;
 }
-
 section.show-animate .animate {
   opacity: 1;
   filter: blur(0px);
@@ -87,10 +76,10 @@ section.show-animate .animate {
   transition: transform 0.3s ease-in-out;
 }
 
+/* SCROLL-effekter */
 .sec2 .animate {
   transform: translateX(100%);
 }
-
 .sec2.show-animate .animate {
   transform: translateX(0);
 }
@@ -98,23 +87,13 @@ section.show-animate .animate {
 .sec3 .animate {
   transform: scale(0.7);
 }
-
 .sec3.show-animate .animate {
   transform: scale(1);
 }
 
 .sec4 .animate {
-  transform: rotate(30deg);
-}
-
-.sec4.show-animate .animate {
-  transform: rotate(0deg);
-}
-
-.sec4 .animate {
   transform: translateX(100%) rotate(-90deg);
 }
-
 .sec4.show-animate .animate {
   transform: translateX(0) rotate(0deg);
 }
@@ -122,7 +101,6 @@ section.show-animate .animate {
 .sec5 .animate {
   transform: translateX(100%) rotate(-90deg);
 }
-
 .sec5.show-animate .animate {
   transform: translateX(0) rotate(0deg);
 }
@@ -131,7 +109,6 @@ p.animate {
   transition-delay: 0.3s;
 }
 
-/* Medium devices such as tablets  */
 @media only screen and (min-width: 640px) and (max-width: 800px) {
   .sec5 .images {
     display: flex;
@@ -140,8 +117,6 @@ p.animate {
     gap: 40px;
   }
 }
-
-/* Medium devices such as tablets  */
 @media only screen and (min-width: 480px) and (max-width: 639px) {
   .sec5 .images {
     display: flex;
@@ -151,21 +126,74 @@ p.animate {
   }
 }
 
-.anim-scale {
-  transform: scale(2);
+#horseElem,
+#bearElem,
+#dogElem {
+  --scroll-t: translateZ(0);
+  --click-t: translateZ(0);
+  transform: var(--scroll-t) var(--click-t);
+  transition: transform 0.45s ease;
+  transform-origin: center;
+  cursor: pointer;
+}
+
+.sec5 .images #horseElem.animate,
+.sec5 .images #bearElem.animate,
+.sec5 .images #dogElem.animate {
+  --scroll-t: translateX(100%) rotate(-90deg);
+}
+
+.sec5.show-animate .images #horseElem.animate,
+.sec5.show-animate .images #bearElem.animate,
+.sec5.show-animate .images #dogElem.animate {
+  --scroll-t: translateX(0) rotate(0deg);
 }
 
 .anim-scale {
-  transform: scale(1.3);
-  transition: transform 0.4s ease;
+  --click-t: scale(1.3);
 }
 
 .anim-rotate {
-  transform: rotate(360deg) scale(1.2);
+  --click-t: rotate(360deg) scale(1.2);
+}
+.anim-skew {
+  --click-t: skew(10deg, 10deg) scale(1.1);
+}
+
+/* --- Klik vinder over scroll for billederne i sec5 --- */
+.sec5 .images #dogElem.anim-scale {
+  transform: translateX(0) rotate(0) scale(1.3) !important;
+  transition: transform 0.45s ease;
+}
+
+.sec5 .images #bearElem.anim-rotate {
+  transform: translateX(0) rotate(360deg) scale(1.2) !important;
   transition: transform 0.6s ease;
 }
 
-.anim-skew {
-  transform: skew(10deg, 10deg) scale(1.1);
-  transition: transform 0.4s ease;
+.sec5 .images #horseElem.anim-skew {
+  transform: translateX(0) skew(10deg, 10deg) scale(1.1) !important;
+  transition: transform 0.45s ease;
+}
+
+/* tydelig interaktion */
+#dogElem,
+#bearElem,
+#horseElem {
+  cursor: pointer;
+  transform-origin: center;
+}
+
+/* Gør billedet mindre og centrér */
+.sec6 .images img {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.sec6 .images #zebraElem-anim-scale {
+  transform: translateX(0) rotate(0) scale(1.3) !important;
+  transition: transform 0.45s ease;
 }
